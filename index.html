@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobeX - Country Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="app">
+
+    <nav class="navbar">
+        <a class="logo" href="#">
+            <span class="logo-icon">✦</span>
+            Globe<span>X</span>
+        </a>
+        <div class="nav-tag">
+            <span class="live-dot"></span>
+            WORLD EXPLORER
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span>✧</span> DISCOVER THE WORLD
+                </div>
+
+                <h1>Explore the world.<br>
+                    <span>One country at a time.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover countries, cultures, currencies and fascinating
+                    facts from every corner of the planet.
+                </p>
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="countryInput"
+                        placeholder="Search a country...">
+                    <button id="searchBtn">Explore <span>→</span></button>
+                </div>
+
+                <p id="message" aria-live="polite"></p>
+
+                <div class="popular">
+                    <span>POPULAR:</span>
+                    <button class="country-chip" data-country="India">India</button>
+                    <button class="country-chip" data-country="Japan">Japan</button>
+                    <button class="country-chip" data-country="France">France</button>
+                    <button class="country-chip" data-country="Brazil">Brazil</button>
+                </div>
+            </div>
+
+            <div class="globe-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="globe">
+                    <div class="globe-inner">🌍</div>
+                </div>
+                <div class="floating-label label-top">
+                    <span>✦</span> 195+ COUNTRIES
+                </div>
+                <div class="floating-label label-bottom">
+                    EXPLORE WITHOUT LIMITS
+                </div>
+            </div>
+        </section>
+
+        <section class="explore-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">YOUR NEXT DESTINATION</div>
+                    <h2>Country <span>Overview</span></h2>
+                </div>
+
+                <button id="randomBtn" class="random-btn">
+                    ✧ Surprise Me
+                </button>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🌎</div>
+                <h3>Your world adventure starts here</h3>
+                <p>Search for a country to discover its information.</p>
+            </div>
+
+            <div id="countryCard" class="country-card hidden">
+
+                <div class="country-header">
+                    <div class="flag-wrapper">
+                        <img id="flag" src="" alt="Country flag">
+                    </div>
+
+                    <div class="country-title">
+                        <div class="country-badge">
+                            <span class="live-dot"></span>
+                            COUNTRY DISCOVERED
+                        </div>
+                        <h2 id="countryName">India</h2>
+                        <p id="officialName"></p>
+                    </div>
+
+                    <div class="country-code">
+                        <span>COUNTRY CODE</span>
+                        <strong id="countryCode">IN</strong>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <span class="stat-label">POPULATION</span>
+                        <strong id="population">--</strong>
+                        <div class="stat-note">People living here</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏛️</div>
+                        <span class="stat-label">CAPITAL CITY</span>
+                        <strong id="capital">--</strong>
+                        <div class="stat-note">Capital of the country</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <span class="stat-label">REGION</span>
+                        <strong id="region">--</strong>
+                        <div class="stat-note" id="subregion">--</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <span class="stat-label">CURRENCY</span>
+                        <strong id="currency">--</strong>
+                        <div class="stat-note" id="currencySymbol">--</div>
+                    </div>
+
+                </div>
+
+                <div class="lower-grid">
+
+                    <div class="info-panel">
+                        <div class="panel-title">
+                            <span>✧</span> COUNTRY DETAILS
+                        </div>
+
+                        <div class="info-row">
+                            <span>🗣️ Languages</span>
+                            <strong id="languages">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>🌍 Continent</span>
+                            <strong id="continent">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>📐 Total Area</span>
+                            <strong id="area">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>🚗 Driving Side</span>
+                            <strong id="driving">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>📞 Calling Code</span>
+                            <strong id="callingCode">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="population-panel">
+                        <div class="panel-title">
+                            <span>✧</span> POPULATION SCALE
+                        </div>
+
+                        <div class="population-number" id="populationShort">
+                            --
+                        </div>
+                        <p>Estimated total population</p>
+
+                        <div class="progress-track">
+                            <div id="populationBar" class="progress-fill"></div>
+                        </div>
+
+                        <div class="scale-labels">
+                            <span>0</span>
+                            <span>1.5 Billion</span>
+                        </div>
+
+                        <div class="population-note">
+                            ✦ Population visualization
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="country-footer">
+                    <span>✦ DISCOVERED WITH GLOBEX</span>
+                    <span>POWERED BY REST COUNTRIES API</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="logo">✦ Globe<span>X</span></div>
+        <p>Explore more. Learn more. Discover the world.</p>
+        <span>Designed with ♥ | HTML • CSS • JavaScript</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
